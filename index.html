@@ -966,23 +966,11 @@
         }
       });
 
-      // Scroll Reveal + Rolling Counters
+      // Scroll Reveal (keep exact metric values visible at all times)
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            entry.target.querySelectorAll(".counter").forEach((el) => {
-              if (el.dataset.done) return;
-              el.dataset.done = "1";
-              const target = Number(el.dataset.target);
-              let cur = 0;
-              const step = Math.max(1, Math.ceil(target / 24));
-              const timer = setInterval(() => {
-                cur = Math.min(target, cur + step);
-                el.textContent = String(cur);
-                if (cur >= target) clearInterval(timer);
-              }, 24);
-            });
           }
         });
       }, { threshold: 0.12 });
