@@ -93,156 +93,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <style>
-    :root {
-      --bg-dark: #0a0c0e;
-      --bg-panel: #13161a;
-      --accent-yellow: #f5c518;
-      --accent-yellow-hover: #e2b40e;
-      --ink-dark: #0e1116;
-      --ink-muted: #5b616b;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Noto Sans Malayalam', 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #ffffff;
-      color: var(--ink-dark);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    .font-display { font-family: 'Space Grotesk', 'Noto Sans Malayalam', sans-serif; }
-    .font-ui { font-family: 'Inter', 'Noto Sans Malayalam', sans-serif; }
-
-    /* Smooth Webflow Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Subtle Scroll Indicator Bounce */
-    @keyframes floatDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-    .scroll-cue { animation: floatDown 2.2s ease-in-out infinite; }
-
-    /* Active Filter Pill */
-    .cat-btn[aria-pressed="true"] {
-      background-color: var(--bg-dark);
-      color: #ffffff;
-      border-color: var(--bg-dark);
-    }
-
-    /* FAQ Accordion */
-    .faq-ans { display: none; }
-    .faq-row[data-open="true"] .faq-ans { display: block; }
-    .faq-row[data-open="true"] .faq-plus { transform: rotate(45deg); }
-
-    /* Animated Hamburger Icon (3-bar morph to X + click pulse) */
-    .menu-bars {
-      position: relative;
-      width: 18px;
-      height: 13px;
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .menu-bars span {
-      display: block;
-      height: 2px;
-      width: 100%;
-      background-color: currentColor;
-      border-radius: 999px;
-      transform-origin: center;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, width 0.3s ease, background-color 0.25s ease;
-    }
-    .menu-bars span:nth-child(2) { width: 72%; margin-left: auto; }
-    #menuOpenBtn:hover .menu-bars span:nth-child(2) { width: 100%; }
-    #menuOpenBtn.is-open {
-      border-color: rgba(245, 197, 24, 0.75);
-      background-color: rgba(245, 197, 24, 0.14);
-      color: #f5c518;
-    }
-    #menuOpenBtn.is-open .menu-bars span:nth-child(1) {
-      transform: translateY(5.5px) rotate(45deg);
-    }
-    #menuOpenBtn.is-open .menu-bars span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    #menuOpenBtn.is-open .menu-bars span:nth-child(3) {
-      transform: translateY(-5.5px) rotate(-45deg);
-    }
-    @keyframes menuRingPulse {
-      0% { box-shadow: 0 0 0 0 rgba(245, 197, 24, 0.55); }
-      100% { box-shadow: 0 0 0 14px rgba(245, 197, 24, 0); }
-    }
-    .menu-pulse { animation: menuRingPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    /* Crisp Dark Sticky Header over White & Dark Sections */
-    #siteHeader {
-      background-color: rgba(10, 12, 14, 0.92);
-    }
-
-    /* Webflow Staggered Full-Screen Menu Drawer Animation */
-    #mobileDrawer {
-      background-color: #0a0c0e;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-18px) scale(0.985);
-      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-                  visibility 0.36s;
-    }
-    #mobileDrawer.drawer-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-    #mobileDrawer .mobile-nav-link {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                  color 0.2s ease,
-                  padding-left 0.25s ease;
-    }
-    #mobileDrawer.drawer-open .mobile-nav-link {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    #mobileDrawer.drawer-open .mobile-nav-link:nth-child(1) { transition-delay: 0.06s; }
-    #mobileDrawer.drawer-open .mobile-nav-link:nth-child(2) { transition-delay: 0.11s; }
-    #mobileDrawer.drawer-open .mobile-nav-link:nth-child(3) { transition-delay: 0.16s; }
-    #mobileDrawer.drawer-open .mobile-nav-link:nth-child(4) { transition-delay: 0.21s; }
-    #mobileDrawer.drawer-open .mobile-nav-link:nth-child(5) { transition-delay: 0.26s; }
-    #mobileDrawer.drawer-open .mobile-nav-link:nth-child(6) { transition-delay: 0.31s; }
-    #mobileDrawer .mobile-nav-link:hover { padding-left: 10px; }
-    #mobileDrawer .drawer-footer-anim {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s ease 0.32s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
-    }
-    #mobileDrawer.drawer-open .drawer-footer-anim {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Live Visit Counter Pulse */
-    @keyframes livePing {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
-    }
-    .visit-dot { animation: livePing 2s ease-in-out infinite; }
-  </style>
+  <link rel="stylesheet" href="assets/style.css" />
   <noscript>
     <style>
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -498,7 +349,53 @@
           </a>
         </div>
 
-        <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal"></div>
+        <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <article class="bg-[#f7f8fa] border border-gray-200 rounded-2xl p-6 flex flex-col justify-between hover:border-[#0a0c0e] transition-colors">
+            <div>
+              <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-[#b88f00]">ഭൂമിശാസ്ത്രം • 5 Sec Trick</span>
+              <h3 class="font-display text-lg font-bold text-[#0e1116] mt-2 leading-snug">
+                <a href="blog/atmosphere-layers-trick.html" class="hover:text-[#b88f00] transition-colors">അന്തരീക്ഷത്തിലെ 5 പാളികൾ താഴെ നിന്ന് മുകളിലേക്ക്</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-[#5b616b] mt-2.5 leading-relaxed">ട്രോപ്പോസ്ഫിയർ മുതൽ എക്സോസ്ഫിയർ വരെ ഓരോ പാളിയുടെയും പ്രത്യേകതകൾ ഒറ്റ വാചകത്തിൽ പഠിക്കാം.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-3">
+              <a href="blog/atmosphere-layers-trick.html" class="text-xs font-bold text-[#0e1116] hover:text-[#b88f00] inline-flex items-center gap-1.5 w-fit">
+                <span>Read Full Guide →</span>
+              </a>
+              <button type="button" class="blog-open-btn text-[11px] font-semibold text-[#5b616b] hover:text-[#0e1116] underline" data-post="0">Quick View</button>
+            </div>
+          </article>
+          <article class="bg-[#f7f8fa] border border-gray-200 rounded-2xl p-6 flex flex-col justify-between hover:border-[#0a0c0e] transition-colors">
+            <div>
+              <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-[#b88f00]">ജീവശാസ്ത്രം • Sure-Shot</span>
+              <h3 class="font-display text-lg font-bold text-[#0e1116] mt-2 leading-snug">
+                <a href="blog/airborne-diseases-psc.html" class="hover:text-[#b88f00] transition-colors">വായുവിലൂടെ പകരുന്ന 6 രോഗങ്ങൾ ഒരിക്കലും മറക്കില്ല</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-[#5b616b] mt-2.5 leading-relaxed">LDC, LGS പരീക്ഷകളിൽ ആവർത്തിച്ചു ചോദിക്കുന്ന വായുജന്യ രോഗങ്ങൾ ഓർമ്മിക്കാൻ ഒരു മലയാളം വാചകം.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-3">
+              <a href="blog/airborne-diseases-psc.html" class="text-xs font-bold text-[#0e1116] hover:text-[#b88f00] inline-flex items-center gap-1.5 w-fit">
+                <span>Read Full Guide →</span>
+              </a>
+              <button type="button" class="blog-open-btn text-[11px] font-semibold text-[#5b616b] hover:text-[#0e1116] underline" data-post="1">Quick View</button>
+            </div>
+          </article>
+          <article class="bg-[#f7f8fa] border border-gray-200 rounded-2xl p-6 flex flex-col justify-between hover:border-[#0a0c0e] transition-colors">
+            <div>
+              <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-[#b88f00]">രസതന്ത്രം • Group 18</span>
+              <h3 class="font-display text-lg font-bold text-[#0e1116] mt-2 leading-snug">
+                <a href="blog/noble-gases-psc.html" class="hover:text-[#b88f00] transition-colors">ആവർത്തനപ്പട്ടികയിലെ 6 നോബിൾ ഗ്യാസുകൾ ക്രമത്തിൽ</a>
+              </h3>
+              <p class="text-xs sm:text-sm text-[#5b616b] mt-2.5 leading-relaxed">ഹീലിയം മുതൽ റാഡോൺ വരെ 6 അലസ വാതകങ്ങളും അറ്റോമിക നമ്പർ ക്രമത്തിൽ പഠിക്കാനുള്ള കോഡ്.</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-3">
+              <a href="blog/noble-gases-psc.html" class="text-xs font-bold text-[#0e1116] hover:text-[#b88f00] inline-flex items-center gap-1.5 w-fit">
+                <span>Read Full Guide →</span>
+              </a>
+              <button type="button" class="blog-open-btn text-[11px] font-semibold text-[#5b616b] hover:text-[#0e1116] underline" data-post="2">Quick View</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -997,20 +894,6 @@
           ]
         }
       ];
-
-      const blogGrid = document.getElementById("blogGrid");
-      blogGrid.innerHTML = POSTS.map((p, i) => `
-        <article class="bg-[#f7f8fa] border border-gray-200 rounded-2xl p-6 flex flex-col justify-between hover:border-[#0a0c0e] transition-colors">
-          <div>
-            <span class="font-ui text-[11px] font-bold uppercase tracking-wider text-[#b88f00]">${p.cat}</span>
-            <h3 class="font-display text-lg font-bold text-[#0e1116] mt-2 leading-snug">${p.title}</h3>
-            <p class="text-xs sm:text-sm text-[#5b616b] mt-2.5 leading-relaxed">${p.excerpt}</p>
-          </div>
-          <button type="button" class="blog-open-btn mt-6 text-xs font-bold text-[#0e1116] hover:text-[#b88f00] inline-flex items-center gap-1.5 w-fit" data-post="${i}">
-            <span>Read Memory Code →</span>
-          </button>
-        </article>
-      `).join("");
 
       const bm = document.getElementById("blogModal");
       const bmCloseBtn = document.getElementById("bmClose");
