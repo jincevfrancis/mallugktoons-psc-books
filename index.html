@@ -200,18 +200,15 @@
             </button>
           </div>
 
-          <!-- Trust Line + Live Visit Counter -->
+          <!-- Trust Line -->
           <div class="mt-10 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-white/60">
-            <span>GPay • PhonePe • Paytm • UPI</span>
-            <span>•</span>
-            <span>Instant PDF Download</span>
+            <span class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 px-3.5 py-1.5 rounded-full font-ui text-[11px] font-semibold">
+              <span aria-hidden="true">✓</span>
+              <span>Instant PDF Download • 100% Safe UPI</span>
+            </span>
+            <span>GPay • PhonePe • Paytm</span>
             <span>•</span>
             <span>A5 Mobile Large Print</span>
-            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white px-3 py-1 rounded-full font-ui text-[11px] font-medium">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 visit-dot"></span>
-              <span class="text-white/70">Visits:</span>
-              <strong id="heroVisitCount" class="text-[#f5c518] font-bold tabular-nums">...</strong>
-            </span>
           </div>
         </div>
 
@@ -542,14 +539,7 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-white/45">
         <span>© 2026 PSC Helper (pschelper.shop). All rights reserved.</span>
-        <div class="flex flex-wrap items-center gap-4">
-          <span class="inline-flex items-center gap-1.5 text-white/65">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>Total Page Visits:</span>
-            <strong id="footerVisitCount" class="text-[#f5c518] font-semibold tabular-nums">...</strong>
-          </span>
-          <span>Kothamangalam, Kerala, India</span>
-        </div>
+        <span>Kothamangalam, Kerala, India</span>
       </div>
     </div>
   </footer>
@@ -625,69 +615,6 @@
       document.getElementById("menuCloseBtn").addEventListener("click", () => setDrawerState(false));
       document.querySelectorAll(".mobile-nav-link").forEach((l) => l.addEventListener("click", () => setDrawerState(false)));
 
-      // Live Web Page Visit Counter (Public CORS Abacus API + localStorage fallback)
-      const heroVisitEl = document.getElementById("heroVisitCount");
-      const footerVisitEl = document.getElementById("footerVisitCount");
-
-      function animateVisitNumber(target) {
-        const safeTarget = Math.max(1, Number(target) || 1);
-        const start = Math.max(0, safeTarget - Math.min(safeTarget, 24));
-        const duration = 650;
-        const t0 = performance.now();
-        function step(now) {
-          const p = Math.min(1, (now - t0) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const val = Math.round(start + (safeTarget - start) * eased).toLocaleString("en-IN");
-          if (heroVisitEl) heroVisitEl.textContent = val;
-          if (footerVisitEl) footerVisitEl.textContent = val;
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-
-      async function loadVisitCount() {
-        let localCount = 1;
-        let shouldIncrement = true;
-        try {
-          const now = Date.now();
-          const lastHit = parseInt(localStorage.getItem("pschelper_unique_hit_ts") || "0", 10);
-          // Count each browser at most once per 24 hours so refreshes never inflate the count
-          if (Number.isFinite(lastHit) && (now - lastHit) < 24 * 60 * 60 * 1000) {
-            shouldIncrement = false;
-          }
-          const prev = parseInt(localStorage.getItem("pschelper_unique_count") || "0", 10);
-          localCount = Number.isFinite(prev) && prev > 0 ? prev : 1;
-        } catch (e) {
-          localCount = 1;
-        }
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 4000);
-          const endpoint = shouldIncrement
-            ? "https://abacus.jasoncameron.dev/hit/pschelper.shop/unique_visits"
-            : "https://abacus.jasoncameron.dev/get/pschelper.shop/unique_visits";
-          const res = await fetch(endpoint, {
-            method: "GET",
-            signal: controller.signal
-          });
-          clearTimeout(timer);
-          if (!res.ok) throw new Error("Counter status " + res.status);
-          const data = await res.json();
-          if (data && typeof data.value === "number" && Number.isFinite(data.value)) {
-            try {
-              if (shouldIncrement) localStorage.setItem("pschelper_unique_hit_ts", String(Date.now()));
-              localStorage.setItem("pschelper_unique_count", String(data.value));
-            } catch (e) {}
-            animateVisitNumber(data.value);
-            return;
-          }
-        } catch (e) {
-          // Graceful fallback when offline or blocked in isolated preview
-        }
-        animateVisitNumber(localCount);
-      }
-      loadVisitCount();
-
       // Scalable Books & Future Deals Data (Add new deals here anytime!)
       const BOOKS = [
         {
@@ -747,12 +674,12 @@
               <h3 class="font-display text-lg font-bold mt-5 leading-snug">${b.title}</h3>
               <p class="text-xs mt-2 leading-relaxed ${b.featured ? "text-white/70" : "text-[#5b616b]"}">${b.desc}</p>
             </div>
-            <div class="px-6 py-4 border-t ${b.featured ? "border-white/10" : "border-gray-100"} flex items-center justify-between gap-3">
+            <div class="px-6 py-5 border-t ${b.featured ? "border-white/10" : "border-gray-100"} flex flex-col gap-3">
               <div class="flex items-baseline gap-2">
                 <span class="font-display text-2xl font-bold ${b.featured ? "text-[#f5c518]" : "text-[#0e1116]"}">${b.price}</span>
                 ${b.mrp ? `<span class="text-xs line-through opacity-50">${b.mrp}</span>` : ""}
               </div>
-              <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-4 py-2.5 rounded-full transition-colors ${b.featured ? "bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e]" : "bg-[#0a0c0e] hover:bg-[#f5c518] hover:text-[#0a0c0e] text-white"}">
+              <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center whitespace-nowrap text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition-colors ${b.featured ? "bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e]" : "bg-[#0a0c0e] hover:bg-[#f5c518] hover:text-[#0a0c0e] text-white"}">
                 ${b.cta}
               </a>
             </div>
