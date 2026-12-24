@@ -184,6 +184,12 @@
           <span>100% സുരക്ഷിതം: നിങ്ങളുടെ ഫോട്ടോ സെർവറിലേക്ക് അപ്‌ലോഡ് ചെയ്യുന്നില്ല — ഫോണിൽ തന്നെ നേരിട്ട് പ്രോസസ്സ് ചെയ്യുന്നു.</span>
         </div>
 
+        <div class="mt-3.5">
+          <a href="blog/kerala-psc-one-time-registration.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f5c518] hover:text-white underline underline-offset-4 transition-colors">
+            <span>ആദ്യമായി രജിസ്റ്റർ ചെയ്യുകയാണോ? Step-by-Step ഗൈഡ് വായിക്കൂ →</span>
+          </a>
+        </div>
+
         <!-- Tool Tabs -->
         <div class="mt-7 grid grid-cols-2 gap-2.5 max-w-md mx-auto" role="tablist" aria-label="Choose Resizer Tool">
           <button type="button" id="tabPhoto" role="tab" aria-selected="true" aria-controls="panelPhoto" class="tool-tab rounded-2xl border border-white/20 bg-[#13161a] text-white px-4 py-3 text-center transition-colors">
@@ -487,10 +493,10 @@
     </div>
   </footer>
 
-  <!-- Floating Telegram Support Button -->
-  <a href="https://t.me/Jincevfrancis" target="_blank" rel="noopener noreferrer" aria-label="Telegram Help — @Jincevfrancis" class="fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 bg-[#229ED9] hover:bg-[#1b8cc2] text-white text-xs font-bold pl-3.5 pr-4 py-2.5 rounded-full shadow-xl shadow-black/30 border border-white/20 transition-transform hover:scale-105">
-    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-    <span>Telegram Help</span>
+  <!-- Floating Telegram Support Button (compact icon on mobile, full pill on desktop) -->
+  <a href="https://t.me/Jincevfrancis" target="_blank" rel="noopener noreferrer" aria-label="Telegram Help — @Jincevfrancis" class="fixed bottom-4 right-4 z-30 inline-flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1b8cc2] text-white text-xs font-bold w-12 h-12 sm:w-auto sm:h-auto sm:pl-3.5 sm:pr-4 sm:py-2.5 rounded-full shadow-xl shadow-black/30 border border-white/20 transition-transform hover:scale-105">
+    <svg class="w-5 h-5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    <span class="hidden sm:inline">Telegram Help</span>
   </a>
 
   <script>
@@ -803,6 +809,7 @@
       const photoCropCtx = photoCropCanvas.getContext("2d");
       let photoBlobUrl = null;
       let photoEncodeTimer = null;
+      let photoRenderSeq = 0;
 
       function drawNameDateStrip(ctx, w, h) {
         const stripH = Math.round(h * (34 / 200));
@@ -876,22 +883,32 @@
         applySubtleSharpen(photoOutCtx, 150, outPhotoH, 0.28);
         if (showStrip) drawNameDateStrip(photoOutCtx, 150, 200);
 
+        // Immediate synchronous preview update so Name/Date/Strip changes show with 0ms lag
+        try {
+          photoOutImg.src = photoOutCanvas.toDataURL("image/jpeg", 0.92);
+          photoOutImg.classList.remove("hidden");
+          photoOutPlaceholder.classList.add("hidden");
+        } catch (e) {}
+
+        const seq = ++photoRenderSeq;
         clearTimeout(photoEncodeTimer);
         photoEncodeTimer = setTimeout(async () => {
           const { blob } = await compressUnder30KB(photoOutCanvas);
-          if (!blob) return;
-          if (photoBlobUrl) URL.revokeObjectURL(photoBlobUrl);
-          photoBlobUrl = URL.createObjectURL(blob);
-          photoOutImg.src = photoBlobUrl;
+          if (!blob || seq !== photoRenderSeq) return;
+          const nextUrl = URL.createObjectURL(blob);
+          const prevUrl = photoBlobUrl;
+          photoBlobUrl = nextUrl;
+          photoOutImg.src = nextUrl;
           photoOutImg.classList.remove("hidden");
           photoOutPlaceholder.classList.add("hidden");
           const kb = (blob.size / 1024).toFixed(1);
           photoSpecs.textContent = `✓ 150×200 px • ${kb} KB • JPG`;
           photoSpecs.classList.remove("hidden");
-          photoDownloadBtn.href = photoBlobUrl;
+          photoDownloadBtn.href = nextUrl;
           photoDownloadBtn.setAttribute("aria-disabled", "false");
           photoDownloadBtn.classList.remove("opacity-45", "pointer-events-none");
-        }, 70);
+          if (prevUrl) setTimeout(() => URL.revokeObjectURL(prevUrl), 500);
+        }, 20);
       }
 
       const photoCtrl = createCropController(photoCropFrame, photoZoom, photoZoomVal, renderPhotoCanvases);
@@ -915,17 +932,27 @@
 
       photoChangeBtn.addEventListener("click", () => photoFileInput.click());
       photoResetBtn.addEventListener("click", () => photoCtrl.reset());
-      candidateNameInput.addEventListener("input", () => {
-        const pos = candidateNameInput.selectionStart;
-        candidateNameInput.value = candidateNameInput.value.toUpperCase();
-        try { candidateNameInput.setSelectionRange(pos, pos); } catch (e) {}
+      function handleCandidateNameUpdate() {
+        const upper = candidateNameInput.value.toUpperCase();
+        if (candidateNameInput.value !== upper) {
+          const pos = candidateNameInput.selectionStart;
+          candidateNameInput.value = upper;
+          try {
+            if (typeof pos === "number") candidateNameInput.setSelectionRange(pos, pos);
+          } catch (e) {}
+        }
         renderPhotoCanvases();
-      });
+      }
+      candidateNameInput.addEventListener("input", handleCandidateNameUpdate);
+      candidateNameInput.addEventListener("change", handleCandidateNameUpdate);
       photoDateInput.addEventListener("input", renderPhotoCanvases);
-      photoStripToggle.addEventListener("change", () => {
+      photoDateInput.addEventListener("change", renderPhotoCanvases);
+      function handleStripToggle() {
         photoStripFields.classList.toggle("hidden", !photoStripToggle.checked);
         renderPhotoCanvases();
-      });
+      }
+      photoStripToggle.addEventListener("change", handleStripToggle);
+      photoStripToggle.addEventListener("input", handleStripToggle);
 
       // ===== 2. SIGNATURE (150 x 100 px) =====
       const signFileInput = document.getElementById("signFileInput");
@@ -952,6 +979,7 @@
       const signCropCtx = signCropCanvas.getContext("2d");
       let signBlobUrl = null;
       let signEncodeTimer = null;
+      let signRenderSeq = 0;
 
       function applySignatureCleanBoost(ctx, w, h, boostPct) {
         if (boostPct <= 0) return;
@@ -1001,22 +1029,31 @@
         applySignatureCleanBoost(signOutCtx, 150, 100, boostPct);
         applySubtleSharpen(signOutCtx, 150, 100, 0.35);
 
+        try {
+          signOutImg.src = signOutCanvas.toDataURL("image/jpeg", 0.92);
+          signOutImg.classList.remove("hidden");
+          signOutPlaceholder.classList.add("hidden");
+        } catch (e) {}
+
+        const seq = ++signRenderSeq;
         clearTimeout(signEncodeTimer);
         signEncodeTimer = setTimeout(async () => {
           const { blob } = await compressUnder30KB(signOutCanvas);
-          if (!blob) return;
-          if (signBlobUrl) URL.revokeObjectURL(signBlobUrl);
-          signBlobUrl = URL.createObjectURL(blob);
-          signOutImg.src = signBlobUrl;
+          if (!blob || seq !== signRenderSeq) return;
+          const nextUrl = URL.createObjectURL(blob);
+          const prevUrl = signBlobUrl;
+          signBlobUrl = nextUrl;
+          signOutImg.src = nextUrl;
           signOutImg.classList.remove("hidden");
           signOutPlaceholder.classList.add("hidden");
           const kb = (blob.size / 1024).toFixed(1);
           signSpecs.textContent = `✓ 150×100 px • ${kb} KB • JPG`;
           signSpecs.classList.remove("hidden");
-          signDownloadBtn.href = signBlobUrl;
+          signDownloadBtn.href = nextUrl;
           signDownloadBtn.setAttribute("aria-disabled", "false");
           signDownloadBtn.classList.remove("opacity-45", "pointer-events-none");
-        }, 70);
+          if (prevUrl) setTimeout(() => URL.revokeObjectURL(prevUrl), 500);
+        }, 20);
       }
 
       const signCtrl = createCropController(signCropFrame, signZoom, signZoomVal, renderSignCanvases);
@@ -1041,6 +1078,7 @@
       signChangeBtn.addEventListener("click", () => signFileInput.click());
       signResetBtn.addEventListener("click", () => signCtrl.reset());
       signBoost.addEventListener("input", renderSignCanvases);
+      signBoost.addEventListener("change", renderSignCanvases);
 
       // Drag & drop support on upload zones
       [
