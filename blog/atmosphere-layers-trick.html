@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQ2Y84RZ3G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZQ2Y84RZ3G');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>അന്തരീക്ഷത്തിലെ 5 പാളികൾ മെമ്മറി കോഡ് — Kerala PSC Geography Trick | PSC Helper</title>
@@ -180,5 +188,26 @@
       <a href="../index.html" class="hover:text-white">← ഹോം പേജിലേക്ക് മടങ്ങുക</a>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a");
+      if (!a || typeof window.gtag !== "function") return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("peerseek.io/mallugktoons/products/") !== -1) {
+        window.gtag("event", "buy_pdf_click", { page_path: location.pathname });
+      } else if (href.indexOf("play.google.com/store/books/") !== -1) {
+        window.gtag("event", "play_books_click", { page_path: location.pathname });
+      } else if (href.indexOf("t.me/Jincevfrancis") !== -1) {
+        window.gtag("event", "telegram_help_click", { page_path: location.pathname });
+      } else if (href.indexOf("photo-resizer.html") !== -1) {
+        window.gtag("event", "photo_tool_open", { page_path: location.pathname });
+      } else if (a.id === "photoDownloadBtn" && a.getAttribute("aria-disabled") !== "true") {
+        window.gtag("event", "photo_download", { tool: "passport_150x200" });
+      } else if (a.id === "signDownloadBtn" && a.getAttribute("aria-disabled") !== "true") {
+        window.gtag("event", "signature_download", { tool: "signature_150x100" });
+      }
+    });
+  </script>
 </body>
 </html>
