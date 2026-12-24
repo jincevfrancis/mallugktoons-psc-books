@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== SEO & SOCIAL METADATA ===== -->
+  <title>Free Kerala PSC Photo &amp; Signature Resizer (150×200px, 30KB, Name &amp; Date) | PSC Helper</title>
+  <meta name="description" content="100% free, offline Kerala PSC Thulasi Photo &amp; Signature Resizer. Resize Passport Photo to 150×200 px JPG under 30 KB with Name &amp; Date strip, and Signature to 150×100 px JPG under 30 KB directly on your phone — zero server upload." />
+  <meta name="keywords" content="Kerala PSC photo resizer, Kerala PSC Thulasi photo size, 150x200 photo maker name and date, Kerala PSC signature resizer 150x100 30kb, pschelper.shop, Mallu GK Toons" />
+  <meta name="author" content="Jince V Francis — PSC Helper" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://pschelper.shop/photo-resizer.html" />
+  <meta name="theme-color" content="#0a0c0e" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ml_IN" />
+  <meta property="og:site_name" content="PSC Helper" />
+  <meta property="og:title" content="Free Kerala PSC Photo &amp; Signature Resizer (150×200px, 30KB, Name &amp; Date)" />
+  <meta property="og:description" content="100% സുരക്ഷിതം: ഫോണിൽ തന്നെ കേരള PSC തുളസി ഫോട്ടോ (150×200, പേരും തീയതിയും) &amp; ഒപ്പ് (150×100, 30KB-യിൽ താഴെ) തയ്യാറാക്കാം. സെർവറിലേക്ക് അപ്‌ലോഡ് ചെയ്യുന്നില്ല." />
+  <meta property="og:url" content="https://pschelper.shop/photo-resizer.html" />
+  <meta property="og:image" content="https://pschelper.shop/assets/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PSC Helper — Free Kerala PSC Photo &amp; Signature Resizer" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Kerala PSC Photo &amp; Signature Resizer (150×200px, 30KB)" />
+  <meta name="twitter:description" content="Resize Kerala PSC Thulasi Photo (150×200, Name &amp; Date) and Signature (150×100) under 30KB JPG — 100% offline in your browser." />
+  <meta name="twitter:image" content="https://pschelper.shop/assets/og-cover.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Kerala PSC Thulasi Photo & Signature Resizer",
+        "url": "https://pschelper.shop/photo-resizer.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires HTML5 Canvas support",
+        "inLanguage": ["ml", "en"],
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free 100% client-side tool to resize Kerala PSC Thulasi passport photo (150×200 px, JPG, under 30 KB, optional Name & Date strip) and signature (150×100 px, JPG, under 30 KB) with zero server upload.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "PSC Helper",
+          "url": "https://pschelper.shop/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pschelper.shop/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Photo & Signature Resizer", "item": "https://pschelper.shop/photo-resizer.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the Kerala PSC Thulasi passport photo size and format?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Standard Kerala PSC Thulasi profile photo size is 150 × 200 pixels in JPG format, strictly under 30 KB, with candidate name in UPPERCASE and date of photo clearly printed on a white strip at the bottom." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Kerala PSC Thulasi signature size and format?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Standard Kerala PSC Thulasi signature image size is 150 × 100 pixels in JPG format, strictly under 30 KB, on a clean white background." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photo and signature uploaded to any server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. All cropping, name/date strip rendering, contrast boost, and JPEG compression run 100% locally in your browser using HTML5 Canvas. Zero files ever leave your phone or computer." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .crop-stage {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .crop-stage:active { cursor: grabbing; }
+    .checker-bg {
+      background-color: #161a20;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.04) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .tool-tab[aria-selected="true"] {
+      background-color: #f5c518;
+      color: #0a0c0e;
+      border-color: #f5c518;
+    }
+    .range-gold {
+      accent-color: #f5c518;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0c0e] text-white min-h-screen flex flex-col">
+
+  <!-- ===== TOP NAVIGATION ===== -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-[#0a0c0e]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] py-3.5 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 text-white no-underline shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-[#f5c518] text-[#0a0c0e] font-display font-bold text-base flex items-center justify-center tracking-tight">PH</span>
+        <div class="leading-none">
+          <span class="font-display font-bold text-base tracking-tight block">PSC Helper</span>
+          <span class="font-ui text-[10px] tracking-[0.16em] uppercase text-white/55 block mt-0.5">pschelper.shop</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-white/80" aria-label="Main Navigation">
+        <a href="index.html#home" class="hover:text-[#f5c518] transition-colors">Home</a>
+        <a href="photo-resizer.html" class="text-[#f5c518] font-semibold" aria-current="page">Free Photo Tool</a>
+        <a href="index.html#books" class="hover:text-[#f5c518] transition-colors">Books &amp; Deals</a>
+        <a href="index.html#codes" class="hover:text-[#f5c518] transition-colors">Memory Codes</a>
+        <a href="index.html#blog" class="hover:text-[#f5c518] transition-colors">Blog &amp; Tips</a>
+        <a href="index.html#contact" class="hover:text-[#f5c518] transition-colors">Contact Us</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://peerseek.io/mallugktoons/products/Xjcmlt/kerala-psc-2027-memory-tricks-92-page-large-pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e] text-[11px] sm:text-xs font-bold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg shadow-[#f5c518]/20 transition-colors whitespace-nowrap">
+          <span class="sm:hidden">PDF ₹30</span>
+          <span class="hidden sm:inline">Buy Now • 92-Page PDF (₹30)</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a href="index.html" class="lg:hidden inline-flex items-center text-white text-xs font-semibold px-3 py-2 rounded-full border border-white/25 hover:bg-white/10 transition-colors">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ===== COMPACT HERO HEADER ===== -->
+    <section class="bg-[#0a0c0e] pt-8 pb-6 sm:pt-12 sm:pb-8 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <span class="inline-flex items-center gap-2 bg-[#f5c518]/15 border border-[#f5c518]/40 text-[#f5c518] text-[11px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#f5c518]"></span>
+          FREE TOOL • 100% OFFLINE • ZERO SERVER UPLOAD
+        </span>
+
+        <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-bold mt-4 leading-snug tracking-tight text-white">
+          Kerala PSC Thulasi <span class="text-[#f5c518]">Photo &amp; Signature</span> Resizer
+        </h1>
+
+        <p class="mt-3 text-xs sm:text-sm text-white/75 max-w-2xl mx-auto leading-relaxed">
+          പാസ്‌പോർട്ട് ഫോട്ടോ (<strong>150×200 px</strong>, പേരും തീയതിയും സഹിതം) ഉം ഒപ്പും (<strong>150×100 px</strong>) നിമിഷനേരത്തിൽ <strong>30 KB-യിൽ താഴെയുള്ള JPG</strong> ആക്കി മാറ്റാം.
+        </p>
+
+        <!-- Privacy Notice Banner -->
+        <div class="mt-5 inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-[11px] sm:text-xs font-medium px-4 py-2 rounded-2xl max-w-2xl text-left sm:text-center">
+          <svg class="w-4 h-4 shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+          <span>100% സുരക്ഷിതം: നിങ്ങളുടെ ഫോട്ടോ സെർവറിലേക്ക് അപ്‌ലോഡ് ചെയ്യുന്നില്ല — ഫോണിൽ തന്നെ നേരിട്ട് പ്രോസസ്സ് ചെയ്യുന്നു.</span>
+        </div>
+
+        <!-- Tool Tabs -->
+        <div class="mt-7 grid grid-cols-2 gap-2.5 max-w-md mx-auto" role="tablist" aria-label="Choose Resizer Tool">
+          <button type="button" id="tabPhoto" role="tab" aria-selected="true" aria-controls="panelPhoto" class="tool-tab rounded-2xl border border-white/20 bg-[#13161a] text-white px-4 py-3 text-center transition-colors">
+            <span class="font-display font-bold text-sm block">Passport Photo</span>
+            <span class="font-ui text-[10px] opacity-80 block mt-0.5">150×200 px • &lt;30 KB</span>
+          </button>
+          <button type="button" id="tabSign" role="tab" aria-selected="false" aria-controls="panelSign" class="tool-tab rounded-2xl border border-white/20 bg-[#13161a] text-white px-4 py-3 text-center transition-colors">
+            <span class="font-display font-bold text-sm block">Signature</span>
+            <span class="font-ui text-[10px] opacity-80 block mt-0.5">150×100 px • &lt;30 KB</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOL WORKSPACE ===== -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+      <!-- === PANEL 1: PASSPORT PHOTO (150 x 200 px) === -->
+      <div id="panelPhoto" role="tabpanel" aria-labelledby="tabPhoto" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Upload + Crop + Options -->
+        <div class="lg:col-span-7 bg-[#13161a] border border-white/10 rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-lg font-bold text-white">1. ഫോട്ടോ അപ്‌ലോഡ് &amp; ക്രോപ്പ്</h2>
+              <p class="text-xs text-white/60 mt-0.5">JPG / PNG / WebP — വിരൽ കൊണ്ടോ മൗസ് കൊണ്ടോ നീക്കി ശരിയാക്കാം</p>
+            </div>
+            <button type="button" id="photoChangeBtn" class="hidden text-xs font-semibold text-[#f5c518] border border-[#f5c518]/40 hover:bg-[#f5c518]/10 px-3 py-1.5 rounded-full transition-colors">
+              മാറ്റുക
+            </button>
+          </div>
+
+          <input id="photoFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+
+          <!-- Drop / Upload Zone (shown before upload) -->
+          <label id="photoDropZone" for="photoFileInput" class="block border-2 border-dashed border-white/25 hover:border-[#f5c518] rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition-colors bg-[#0a0c0e]/70">
+            <span class="w-14 h-14 mx-auto rounded-2xl bg-[#f5c518]/15 text-[#f5c518] flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.5-4.5a2 2 0 0 1 2.8 0L16 16m-2-2l1.5-1.5a2 2 0 0 1 2.8 0L20 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/></svg>
+            </span>
+            <span class="block font-display font-bold text-base text-white">ഫോട്ടോ തിരഞ്ഞെടുക്കുക</span>
+            <span class="block text-xs text-white/60 mt-1">ഗാലറിയിൽ നിന്നോ ക്യാമറയിൽ നിന്നോ (JPG, PNG, WebP)</span>
+            <span class="mt-4 inline-flex items-center gap-2 bg-[#f5c518] text-[#0a0c0e] font-bold text-xs px-5 py-2.5 rounded-full">
+              Upload Photo
+            </span>
+          </label>
+
+          <!-- Interactive Crop Stage (shown after upload) -->
+          <div id="photoEditorWrap" class="hidden space-y-4">
+            <div class="flex flex-col items-center">
+              <!-- Exact 3:4 (150:200) crop container -->
+              <div id="photoCropFrame" class="crop-stage relative w-[240px] h-[320px] rounded-xl overflow-hidden border-2 border-[#f5c518] checker-bg shadow-2xl" aria-label="Drag to reposition passport photo">
+                <canvas id="photoCropCanvas" width="480" height="640" class="w-full h-full block"></canvas>
+                <!-- Subtle face guide overlay (not included in output) -->
+                <div id="photoGuide" class="pointer-events-none absolute inset-x-0 top-0" style="height: 81%;">
+                  <div class="w-full h-full relative">
+                    <div class="absolute inset-0 border border-dashed border-white/25" style="margin: 10% 18% 18% 18%; border-radius: 50%;"></div>
+                    <div class="absolute inset-x-0 top-1/2 border-t border-white/15"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] text-white/55 mt-2">ഫോട്ടോ വലിച്ചുനീക്കി (drag) മുഖം നടുവിൽ വെയ്ക്കുക • സൂം സ്ലൈഡർ ഉപയോഗിക്കുക</p>
+            </div>
+
+            <!-- Zoom & Reset Controls -->
+            <div class="flex items-center gap-3 bg-[#0a0c0e] border border-white/10 rounded-2xl px-4 py-3">
+              <label for="photoZoom" class="text-xs font-semibold text-white/75 shrink-0">Zoom</label>
+              <input id="photoZoom" type="range" min="1" max="3.5" step="0.02" value="1" class="range-gold flex-1" />
+              <span id="photoZoomVal" class="font-ui text-xs font-bold text-[#f5c518] w-10 text-right tabular-nums">1.0×</span>
+              <button type="button" id="photoResetBtn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/10 text-white shrink-0">Reset</button>
+            </div>
+          </div>
+
+          <!-- Name & Date Strip Settings -->
+          <div class="bg-[#0a0c0e] border border-white/10 rounded-2xl p-4 space-y-3.5">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="photoStripToggle" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#f5c518] rounded shrink-0" />
+              <div>
+                <span class="block text-sm font-bold text-white">പേരും തീയതിയും താഴെ ചേർക്കുക (Name &amp; Date Strip)</span>
+                <span class="block text-[11px] text-white/55 mt-0.5">ഫോട്ടോയിൽ ഇതിനകം പേരും തീയതിയും ഉണ്ടെങ്കിൽ ഇത് OFF ചെയ്യാം.</span>
+              </div>
+            </label>
+
+            <div id="photoStripFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label for="candidateName" class="block text-xs text-white/70 mb-1.5">Candidate Name (auto-UPPERCASE)</label>
+                <input id="candidateName" type="text" maxlength="40" placeholder="ഉദാ: ARUN KUMAR" class="w-full bg-[#13161a] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase placeholder-white/35 focus:outline-none focus:border-[#f5c518]" />
+              </div>
+              <div>
+                <label for="photoDate" class="block text-xs text-white/70 mb-1.5">Date of Photo (DD-MM-YYYY)</label>
+                <input id="photoDate" type="date" class="w-full bg-[#13161a] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#f5c518]" />
+              </div>
+            </div>
+          </div>
+
+          <p id="photoError" class="hidden text-xs text-rose-200 bg-rose-500/15 border border-rose-400/40 rounded-xl p-3"></p>
+        </div>
+
+        <!-- Right: Live Output Preview + Download + CTA -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-[#13161a] border border-white/10 rounded-3xl p-5 sm:p-6">
+            <h2 class="font-display text-lg font-bold text-white">2. ഫലം &amp; ഡൗൺലോഡ്</h2>
+            <p class="text-xs text-white/60 mt-0.5">Kerala PSC Thulasi • 150×200 px • JPG • &lt;30 KB</p>
+
+            <div class="mt-5 rounded-2xl bg-[#0a0c0e] border border-white/10 p-6 flex flex-col items-center justify-center min-h-[250px]">
+              <img id="photoOutImg" alt="Resized 150x200 Kerala PSC passport photo preview" width="150" height="200" class="hidden w-[150px] h-[200px] border border-white/25 shadow-xl bg-white" />
+              <div id="photoOutPlaceholder" class="text-center text-white/40 py-8">
+                <div class="w-[120px] h-[160px] mx-auto border-2 border-dashed border-white/15 rounded-lg flex items-center justify-center text-xs font-ui">
+                  150 × 200 px
+                </div>
+                <p class="text-xs mt-3">ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുമ്പോൾ പ്രിവ്യൂ ഇവിടെ കാണാം</p>
+              </div>
+
+              <div id="photoSpecs" class="hidden mt-4 inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-3.5 py-1.5 rounded-full font-ui tabular-nums"></div>
+            </div>
+
+            <a id="photoDownloadBtn" href="#" download="psc-photo-150x200.jpg" aria-disabled="true" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e] font-bold text-sm px-5 py-3.5 rounded-full shadow-lg shadow-[#f5c518]/20 transition-colors opacity-45 pointer-events-none">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              <span>Download Photo (psc-photo-150x200.jpg)</span>
+            </a>
+
+            <!-- Conversion CTA Banner directly below Download -->
+            <a href="https://peerseek.io/mallugktoons/products/Xjcmlt/kerala-psc-2027-memory-tricks-92-page-large-pdf" target="_blank" rel="noopener noreferrer" class="mt-4 block rounded-2xl bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e] p-4 transition-colors shadow-lg shadow-[#f5c518]/15">
+              <p class="font-display font-bold text-sm leading-snug">
+                ഫോട്ടോ റെഡിയായി! ഇനി പരീക്ഷ ജയിക്കാൻ 50 സ്റ്റോറി മെമ്മറി കോഡുകളുള്ള 92 പേജ് Large Print PDF (വെറും ₹30) വാങ്ങൂ →
+              </p>
+              <span class="mt-2 inline-block font-ui text-[11px] font-bold uppercase tracking-wider bg-[#0a0c0e] text-[#f5c518] px-3 py-1 rounded-full">
+                Instant UPI Download • ₹30
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- === PANEL 2: SIGNATURE (150 x 100 px) === -->
+      <div id="panelSign" role="tabpanel" aria-labelledby="tabSign" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Upload + Crop + Contrast -->
+        <div class="lg:col-span-7 bg-[#13161a] border border-white/10 rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-lg font-bold text-white">1. ഒപ്പ് അപ്‌ലോഡ് &amp; ക്രോപ്പ്</h2>
+              <p class="text-xs text-white/60 mt-0.5">വെള്ള പേപ്പറിൽ എടുത്ത ഒപ്പിന്റെ ഫോട്ടോ തിരഞ്ഞെടുക്കുക (3:2 ratio)</p>
+            </div>
+            <button type="button" id="signChangeBtn" class="hidden text-xs font-semibold text-[#f5c518] border border-[#f5c518]/40 hover:bg-[#f5c518]/10 px-3 py-1.5 rounded-full transition-colors">
+              മാറ്റുക
+            </button>
+          </div>
+
+          <input id="signFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+
+          <label id="signDropZone" for="signFileInput" class="block border-2 border-dashed border-white/25 hover:border-[#f5c518] rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition-colors bg-[#0a0c0e]/70">
+            <span class="w-14 h-14 mx-auto rounded-2xl bg-[#f5c518]/15 text-[#f5c518] flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17.5c2.5-3 4.5-6 6-3s1.5 5 3.5 1.5c1.5-2.5 3-1 4.5-3 1.2-1.6 2.5-.5 4 1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16"/></svg>
+            </span>
+            <span class="block font-display font-bold text-base text-white">ഒപ്പിന്റെ ഫോട്ടോ തിരഞ്ഞെടുക്കുക</span>
+            <span class="block text-xs text-white/60 mt-1">വെള്ള പേപ്പറിലെ കറുത്ത/നീല മഷി ഒപ്പ് (JPG, PNG, WebP)</span>
+            <span class="mt-4 inline-flex items-center gap-2 bg-[#f5c518] text-[#0a0c0e] font-bold text-xs px-5 py-2.5 rounded-full">
+              Upload Signature
+            </span>
+          </label>
+
+          <div id="signEditorWrap" class="hidden space-y-4">
+            <div class="flex flex-col items-center">
+              <!-- Exact 3:2 (150:100) crop container -->
+              <div id="signCropFrame" class="crop-stage relative w-full max-w-[330px] aspect-[3/2] rounded-xl overflow-hidden border-2 border-[#f5c518] bg-white shadow-2xl" aria-label="Drag to reposition signature">
+                <canvas id="signCropCanvas" width="600" height="400" class="w-full h-full block"></canvas>
+              </div>
+              <p class="text-[11px] text-white/55 mt-2">ഒപ്പ് ഫ്രെയിമിനുള്ളിൽ വ്യക്തമായി വെയ്ക്കുക (drag &amp; zoom)</p>
+            </div>
+
+            <div class="flex items-center gap-3 bg-[#0a0c0e] border border-white/10 rounded-2xl px-4 py-3">
+              <label for="signZoom" class="text-xs font-semibold text-white/75 shrink-0">Zoom</label>
+              <input id="signZoom" type="range" min="1" max="4" step="0.02" value="1" class="range-gold flex-1" />
+              <span id="signZoomVal" class="font-ui text-xs font-bold text-[#f5c518] w-10 text-right tabular-nums">1.0×</span>
+              <button type="button" id="signResetBtn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/10 text-white shrink-0">Reset</button>
+            </div>
+          </div>
+
+          <!-- White Background & Contrast Boost -->
+          <div class="bg-[#0a0c0e] border border-white/10 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="signBoost" class="text-sm font-bold text-white">വെളുത്ത ബാക്ക്ഗ്രൗണ്ട് &amp; കോൺട്രാസ്റ്റ് (Clean Boost)</label>
+              <span id="signBoostVal" class="font-ui text-xs font-bold text-[#f5c518] tabular-nums">35%</span>
+            </div>
+            <input id="signBoost" type="range" min="0" max="100" step="1" value="35" class="range-gold w-full" />
+            <p class="text-[11px] text-white/55">ഫോൺ ഫോട്ടോയിലെ മങ്ങിയ പേപ്പർ ശുദ്ധമായ വെള്ളയാക്കാനും ഒപ്പ് കടുപ്പമുള്ളതാക്കാനും ഈ സ്ലൈഡർ കൂട്ടുക. യഥാർത്ഥ ഫോട്ടോ വേണമെങ്കിൽ 0% ആക്കുക.</p>
+          </div>
+
+          <p id="signError" class="hidden text-xs text-rose-200 bg-rose-500/15 border border-rose-400/40 rounded-xl p-3"></p>
+        </div>
+
+        <!-- Right: Live Output Preview + Download + CTA -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-[#13161a] border border-white/10 rounded-3xl p-5 sm:p-6">
+            <h2 class="font-display text-lg font-bold text-white">2. ഫലം &amp; ഡൗൺലോഡ്</h2>
+            <p class="text-xs text-white/60 mt-0.5">Kerala PSC Thulasi • 150×100 px • JPG • &lt;30 KB</p>
+
+            <div class="mt-5 rounded-2xl bg-[#0a0c0e] border border-white/10 p-6 flex flex-col items-center justify-center min-h-[210px]">
+              <img id="signOutImg" alt="Resized 150x100 Kerala PSC signature preview" width="150" height="100" class="hidden w-[150px] h-[100px] border border-white/25 shadow-xl bg-white" />
+              <div id="signOutPlaceholder" class="text-center text-white/40 py-6">
+                <div class="w-[150px] h-[100px] mx-auto border-2 border-dashed border-white/15 rounded-lg flex items-center justify-center text-xs font-ui">
+                  150 × 100 px
+                </div>
+                <p class="text-xs mt-3">ഒപ്പ് അപ്‌ലോഡ് ചെയ്യുമ്പോൾ പ്രിവ്യൂ ഇവിടെ കാണാം</p>
+              </div>
+
+              <div id="signSpecs" class="hidden mt-4 inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-3.5 py-1.5 rounded-full font-ui tabular-nums"></div>
+            </div>
+
+            <a id="signDownloadBtn" href="#" download="psc-signature-150x100.jpg" aria-disabled="true" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e] font-bold text-sm px-5 py-3.5 rounded-full shadow-lg shadow-[#f5c518]/20 transition-colors opacity-45 pointer-events-none">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+              <span>Download Signature (psc-signature-150x100.jpg)</span>
+            </a>
+
+            <!-- Conversion CTA Banner directly below Download -->
+            <a href="https://peerseek.io/mallugktoons/products/Xjcmlt/kerala-psc-2027-memory-tricks-92-page-large-pdf" target="_blank" rel="noopener noreferrer" class="mt-4 block rounded-2xl bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e] p-4 transition-colors shadow-lg shadow-[#f5c518]/15">
+              <p class="font-display font-bold text-sm leading-snug">
+                ഫോട്ടോ റെഡിയായി! ഇനി പരീക്ഷ ജയിക്കാൻ 50 സ്റ്റോറി മെമ്മറി കോഡുകളുള്ള 92 പേജ് Large Print PDF (വെറും ₹30) വാങ്ങൂ →
+              </p>
+              <span class="mt-2 inline-block font-ui text-[11px] font-bold uppercase tracking-wider bg-[#0a0c0e] text-[#f5c518] px-3 py-1 rounded-full">
+                Instant UPI Download • ₹30
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== OFFICIAL SPECS & DISCLAIMER ===== -->
+      <div class="mt-10 bg-[#13161a] border border-white/10 rounded-3xl p-6 sm:p-8">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Kerala PSC Thulasi ഫോട്ടോ &amp; ഒപ്പ് നിബന്ധനകൾ</h2>
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-[#0a0c0e] border border-white/10 rounded-2xl p-5">
+            <span class="font-ui text-[10px] font-bold uppercase tracking-wider text-[#f5c518]">Passport Photo</span>
+            <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-white/80">
+              <li>• അളവ്: <strong class="text-white">150 × 200 pixels</strong> (3:4 ratio)</li>
+              <li>• ഫയൽ സൈസ്: <strong class="text-white">30 KB-യിൽ താഴെ</strong></li>
+              <li>• ഫോർമാറ്റ്: <strong class="text-white">JPG</strong></li>
+              <li>• താഴെ വെളുത്ത സ്ട്രിപ്പിൽ <strong class="text-white">പേരും (UPPERCASE) തീയതിയും</strong></li>
+            </ul>
+          </div>
+          <div class="bg-[#0a0c0e] border border-white/10 rounded-2xl p-5">
+            <span class="font-ui text-[10px] font-bold uppercase tracking-wider text-[#f5c518]">Signature</span>
+            <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-white/80">
+              <li>• അളവ്: <strong class="text-white">150 × 100 pixels</strong> (3:2 ratio)</li>
+              <li>• ഫയൽ സൈസ്: <strong class="text-white">30 KB-യിൽ താഴെ</strong></li>
+              <li>• ഫോർമാറ്റ്: <strong class="text-white">JPG</strong></li>
+              <li>• വെള്ള പേപ്പറിൽ വ്യക്തമായ കറുത്ത/നീല മഷി ഒപ്പ്</li>
+            </ul>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-white/60 leading-relaxed bg-white/[0.04] border border-white/10 rounded-xl p-3.5">
+          <strong class="text-[#f5c518]">ശ്രദ്ധിക്കുക:</strong> അപ്‌ലോഡ് ചെയ്യുന്നതിന് മുമ്പ് ഏറ്റവും പുതിയ <strong>Kerala PSC Thulasi ഔദ്യോഗിക വിജ്ഞാപനത്തിലെ (Official Notification)</strong> ഫോട്ടോ/ഒപ്പ് നിബന്ധനകൾ ഒരിക്കൽ കൂടി പരിശോധിക്കുക.
+        </p>
+      </div>
+
+      <!-- ===== FAQ ===== -->
+      <div class="mt-8 bg-[#13161a] border border-white/10 rounded-3xl p-6 sm:p-8">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-4">പതിവ് സംശയങ്ങൾ (FAQ)</h2>
+        <div class="divide-y divide-white/10 border-y border-white/10">
+          <div class="faq-row py-4" data-open="true">
+            <button type="button" aria-expanded="true" class="faq-btn w-full flex items-center justify-between text-left gap-4">
+              <span class="text-sm font-bold text-white">ഫോട്ടോ സെർവറിലേക്ക് അപ്‌ലോഡ് ചെയ്യുന്നുണ്ടോ?</span>
+              <span class="faq-plus font-display text-2xl leading-none text-[#f5c518] transition-transform" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-ans pt-2.5 text-xs sm:text-sm text-white/70 leading-relaxed">
+              ഇല്ല. 100% സുരക്ഷിതമാണ് — HTML5 Canvas ഉപയോഗിച്ച് നിങ്ങളുടെ ഫോണിൽ/കമ്പ്യൂട്ടറിൽ തന്നെയാണ് എല്ലാം പ്രോസസ്സ് ചെയ്യുന്നത്. ഇന്റർനെറ്റ് ഓഫ് ചെയ്താൽ പോലും ഇത് പ്രവർത്തിക്കും!
+            </div>
+          </div>
+          <div class="faq-row py-4" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between text-left gap-4">
+              <span class="text-sm font-bold text-white">ഫയൽ സൈസ് 30 KB-യിൽ താഴെ കൃത്യമായി ലഭിക്കുമോ?</span>
+              <span class="faq-plus font-display text-2xl leading-none text-[#f5c518] transition-transform" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-ans pt-2.5 text-xs sm:text-sm text-white/70 leading-relaxed">
+              അതെ. Adaptive JPEG compression വഴി മികച്ച വ്യക്തത നിലനിർത്തിക്കൊണ്ട് തന്നെ ഫോട്ടോയും ഒപ്പും 30 KB-യിൽ താഴെയാക്കി (സാധാരണ 15–29 KB) സ്വയം ക്രമീകരിക്കും.
+            </div>
+          </div>
+          <div class="faq-row py-4" data-open="false">
+            <button type="button" aria-expanded="false" class="faq-btn w-full flex items-center justify-between text-left gap-4">
+              <span class="text-sm font-bold text-white">Name &amp; Date സ്ട്രിപ്പ് ഒഴിവാക്കാൻ കഴിയുമോ?</span>
+              <span class="faq-plus font-display text-2xl leading-none text-[#f5c518] transition-transform" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-ans pt-2.5 text-xs sm:text-sm text-white/70 leading-relaxed">
+              കഴിയും. നിങ്ങളുടെ ഫോട്ടോയിൽ ഇതിനകം പേരും തീയതിയും ഉണ്ടെങ്കിൽ <strong>“പേരും തീയതിയും താഴെ ചേർക്കുക”</strong> എന്ന ബോക്സ് OFF ചെയ്താൽ മതി.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0a0c0e] text-white/60 border-t border-white/10 text-xs py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© 2026 PSC Helper (<a href="index.html" class="text-[#f5c518] hover:underline">pschelper.shop</a>)</span>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="index.html#books" class="hover:text-white">Books &amp; Deals</a>
+        <a href="https://t.me/Jincevfrancis" target="_blank" rel="noopener noreferrer" class="hover:text-[#f5c518]">Telegram Help</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Telegram Support Button -->
+  <a href="https://t.me/Jincevfrancis" target="_blank" rel="noopener noreferrer" aria-label="Telegram Help — @Jincevfrancis" class="fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 bg-[#229ED9] hover:bg-[#1b8cc2] text-white text-xs font-bold pl-3.5 pr-4 py-2.5 rounded-full shadow-xl shadow-black/30 border border-white/20 transition-transform hover:scale-105">
+    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    <span>Telegram Help</span>
+  </a>
+
+  <script>
+    (function () {
+      const MAX_BYTES = 29500; // Strictly under 30 KB (both decimal 30,000 B & binary 30,720 B)
+
+      // ===== TAB SWITCHING =====
+      const tabPhoto = document.getElementById("tabPhoto");
+      const tabSign = document.getElementById("tabSign");
+      const panelPhoto = document.getElementById("panelPhoto");
+      const panelSign = document.getElementById("panelSign");
+
+      function selectTab(which) {
+        const isPhoto = which === "photo";
+        tabPhoto.setAttribute("aria-selected", isPhoto ? "true" : "false");
+        tabSign.setAttribute("aria-selected", isPhoto ? "false" : "true");
+        panelPhoto.classList.toggle("hidden", !isPhoto);
+        panelSign.classList.toggle("hidden", isPhoto);
+      }
+      tabPhoto.addEventListener("click", () => selectTab("photo"));
+      tabSign.addEventListener("click", () => selectTab("sign"));
+
+      // ===== FAQ ACCORDION =====
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const row = btn.closest(".faq-row");
+          const next = row.getAttribute("data-open") !== "true";
+          row.setAttribute("data-open", next ? "true" : "false");
+          btn.setAttribute("aria-expanded", next ? "true" : "false");
+        });
+      });
+
+      // ===== HELPERS =====
+      function canvasToBlob(canvas, quality) {
+        return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+      }
+
+      async function compressUnder30KB(canvas) {
+        // Start high for sharpest possible output; step down only if above MAX_BYTES
+        let best = await canvasToBlob(canvas, 0.94);
+        if (best && best.size <= MAX_BYTES) {
+          return { blob: best, quality: 0.94 };
+        }
+        // Binary search between 0.12 and 0.92 for best quality strictly <= MAX_BYTES
+        let lo = 0.12, hi = 0.92, bestQ = 0.12;
+        for (let i = 0; i < 10; i++) {
+          const mid = (lo + hi) / 2;
+          const b = await canvasToBlob(canvas, mid);
+          if (b && b.size <= MAX_BYTES) {
+            best = b;
+            bestQ = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        if (!best || best.size > MAX_BYTES) {
+          for (const q of [0.10, 0.08, 0.05]) {
+            const b = await canvasToBlob(canvas, q);
+            if (b) {
+              best = b;
+              bestQ = q;
+              if (b.size <= MAX_BYTES) break;
+            }
+          }
+        }
+        return { blob: best, quality: bestQ };
+      }
+
+      function formatDDMMYYYY(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "";
+        const [y, m, d] = isoDate.split("-");
+        return `${d}-${m}-${y}`;
+      }
+
+      function setTodayDate(input) {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        input.value = `${y}-${m}-${d}`;
+      }
+
+      function readImageFile(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+            reject(new Error("ദയവായി JPG, PNG അല്ലെങ്കിൽ WebP ഫയൽ തിരഞ്ഞെടുക്കുക."));
+            return;
+          }
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("ഈ ചിത്രം തുറക്കാൻ കഴിഞ്ഞില്ല. മറ്റൊരു ഫയൽ ശ്രമിക്കുക."));
+          };
+          img.src = url;
+        });
+      }
+
+      // Reusable interactive pan/zoom crop controller (supports mouse, touch drag, & pinch zoom)
+      function createCropController(frameEl, zoomInput, zoomValEl, onChange) {
+        const state = {
+          img: null,
+          zoom: 1,
+          offsetX: 0,
+          offsetY: 0,
+          pointers: new Map(),
+          lastDist: 0
+        };
+
+        function getBaseScale(img, targetW, targetH) {
+          return Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
+        }
+
+        function clamp(targetW, targetH) {
+          if (!state.img) return;
+          const scale = getBaseScale(state.img, targetW, targetH) * state.zoom;
+          const drawW = state.img.naturalWidth * scale;
+          const drawH = state.img.naturalHeight * scale;
+          const maxX = Math.max(0, (drawW - targetW) / 2);
+          const maxY = Math.max(0, (drawH - targetH) / 2);
+          state.offsetX = Math.min(maxX, Math.max(-maxX, state.offsetX));
+          state.offsetY = Math.min(maxY, Math.max(-maxY, state.offsetY));
+        }
+
+        function drawImageInBox(ctx, targetX, targetY, targetW, targetH, refW, refH) {
+          if (!state.img) return;
+          clamp(refW, refH);
+          const ratioX = targetW / refW;
+          const ratioY = targetH / refH;
+          const base = getBaseScale(state.img, refW, refH) * state.zoom;
+          const drawW = state.img.naturalWidth * base * ratioX;
+          const drawH = state.img.naturalHeight * base * ratioY;
+          const cx = targetX + targetW / 2 + state.offsetX * ratioX;
+          const cy = targetY + targetH / 2 + state.offsetY * ratioY;
+          ctx.drawImage(state.img, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+        }
+
+        function setZoom(val) {
+          const min = Number(zoomInput.min) || 1;
+          const max = Number(zoomInput.max) || 3.5;
+          state.zoom = Math.min(max, Math.max(min, val));
+          zoomInput.value = state.zoom.toFixed(2);
+          zoomValEl.textContent = state.zoom.toFixed(1) + "×";
+          onChange();
+        }
+
+        function reset() {
+          state.zoom = 1;
+          state.offsetX = 0;
+          state.offsetY = 0;
+          zoomInput.value = "1";
+          zoomValEl.textContent = "1.0×";
+          onChange();
+        }
+
+        function distance(p1, p2) {
+          return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        }
+
+        frameEl.addEventListener("pointerdown", (e) => {
+          if (!state.img) return;
+          frameEl.setPointerCapture(e.pointerId);
+          state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (state.pointers.size === 2) {
+            const pts = Array.from(state.pointers.values());
+            state.lastDist = distance(pts[0], pts[1]);
+          }
+        });
+
+        frameEl.addEventListener("pointermove", (e) => {
+          if (!state.img || !state.pointers.has(e.pointerId)) return;
+          const prev = state.pointers.get(e.pointerId);
+          const curr = { x: e.clientX, y: e.clientY };
+          state.pointers.set(e.pointerId, curr);
+
+          if (state.pointers.size === 1) {
+            state.offsetX += curr.x - prev.x;
+            state.offsetY += curr.y - prev.y;
+            onChange();
+          } else if (state.pointers.size === 2) {
+            const pts = Array.from(state.pointers.values());
+            const d = distance(pts[0], pts[1]);
+            if (state.lastDist > 0) {
+              setZoom(state.zoom * (d / state.lastDist));
+            }
+            state.lastDist = d;
+          }
+        });
+
+        function releasePointer(e) {
+          state.pointers.delete(e.pointerId);
+          if (state.pointers.size < 2) state.lastDist = 0;
+        }
+        frameEl.addEventListener("pointerup", releasePointer);
+        frameEl.addEventListener("pointercancel", releasePointer);
+
+        frameEl.addEventListener("wheel", (e) => {
+          if (!state.img) return;
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.1 : -0.1;
+          setZoom(state.zoom + delta);
+        }, { passive: false });
+
+        zoomInput.addEventListener("input", () => setZoom(Number(zoomInput.value)));
+
+        return { state, drawImageInBox, reset, setZoom };
+      }
+
+      // ===== 1. PASSPORT PHOTO (150 x 200 px) =====
+      const photoFileInput = document.getElementById("photoFileInput");
+      const photoDropZone = document.getElementById("photoDropZone");
+      const photoEditorWrap = document.getElementById("photoEditorWrap");
+      const photoChangeBtn = document.getElementById("photoChangeBtn");
+      const photoCropFrame = document.getElementById("photoCropFrame");
+      const photoCropCanvas = document.getElementById("photoCropCanvas");
+      const photoGuide = document.getElementById("photoGuide");
+      const photoZoom = document.getElementById("photoZoom");
+      const photoZoomVal = document.getElementById("photoZoomVal");
+      const photoResetBtn = document.getElementById("photoResetBtn");
+      const photoStripToggle = document.getElementById("photoStripToggle");
+      const photoStripFields = document.getElementById("photoStripFields");
+      const candidateNameInput = document.getElementById("candidateName");
+      const photoDateInput = document.getElementById("photoDate");
+      const photoOutImg = document.getElementById("photoOutImg");
+      const photoOutPlaceholder = document.getElementById("photoOutPlaceholder");
+      const photoSpecs = document.getElementById("photoSpecs");
+      const photoDownloadBtn = document.getElementById("photoDownloadBtn");
+      const photoError = document.getElementById("photoError");
+
+      setTodayDate(photoDateInput);
+
+      const photoOutCanvas = document.createElement("canvas");
+      photoOutCanvas.width = 150;
+      photoOutCanvas.height = 200;
+      const photoOutCtx = photoOutCanvas.getContext("2d");
+      const photoCropCtx = photoCropCanvas.getContext("2d");
+      let photoBlobUrl = null;
+      let photoEncodeTimer = null;
+
+      function drawNameDateStrip(ctx, w, h) {
+        const stripH = Math.round(h * (38 / 200));
+        const topY = h - stripH;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, topY, w, stripH);
+
+        // Subtle crisp divider line between photo and white strip
+        ctx.fillStyle = "#e5e7eb";
+        ctx.fillRect(0, topY, w, Math.max(1, Math.round(h / 200)));
+
+        const name = (candidateNameInput.value || "").toUpperCase().trim() || "YOUR NAME";
+        const dateStr = formatDDMMYYYY(photoDateInput.value);
+
+        const maxTextW = w - Math.round(w * 0.08);
+        let nameSize = Math.round(h * (13 / 200));
+        const minNameSize = Math.round(h * (7.5 / 200));
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#000000";
+
+        while (nameSize > minNameSize) {
+          ctx.font = `700 ${nameSize}px Inter, Arial, sans-serif`;
+          if (ctx.measureText(name).width <= maxTextW) break;
+          nameSize -= 0.5;
+        }
+        ctx.font = `700 ${nameSize}px Inter, Arial, sans-serif`;
+
+        if (dateStr) {
+          ctx.fillText(name, w / 2, topY + stripH * 0.36);
+          const dateSize = Math.round(h * (11.5 / 200));
+          ctx.font = `700 ${dateSize}px Inter, Arial, sans-serif`;
+          ctx.fillText(dateStr, w / 2, topY + stripH * 0.74);
+        } else {
+          ctx.fillText(name, w / 2, topY + stripH * 0.52);
+        }
+      }
+
+      function renderPhotoCanvases() {
+        if (!photoCtrl.state.img) return;
+        const showStrip = photoStripToggle.checked;
+        const previewStripH = showStrip ? Math.round(640 * (38 / 200)) : 0;
+        const previewPhotoH = 640 - previewStripH;
+
+        photoGuide.style.height = showStrip ? "81%" : "100%";
+
+        // Render interactive crop preview (scaled to 240x320 CSS container)
+        photoCropCtx.fillStyle = "#ffffff";
+        photoCropCtx.fillRect(0, 0, 480, 640);
+        photoCropCtx.save();
+        photoCropCtx.beginPath();
+        photoCropCtx.rect(0, 0, 480, previewPhotoH);
+        photoCropCtx.clip();
+        photoCtrl.drawImageInBox(photoCropCtx, 0, 0, 480, previewPhotoH, 240, previewPhotoH / 2);
+        photoCropCtx.restore();
+        if (showStrip) drawNameDateStrip(photoCropCtx, 480, 640);
+
+        // Render exact 150x200 output canvas
+        const outStripH = showStrip ? 38 : 0;
+        const outPhotoH = 200 - outStripH;
+        photoOutCtx.fillStyle = "#ffffff";
+        photoOutCtx.fillRect(0, 0, 150, 200);
+        photoOutCtx.save();
+        photoOutCtx.beginPath();
+        photoOutCtx.rect(0, 0, 150, outPhotoH);
+        photoOutCtx.clip();
+        photoCtrl.drawImageInBox(photoOutCtx, 0, 0, 150, outPhotoH, 240, previewPhotoH / 2);
+        photoOutCtx.restore();
+        if (showStrip) drawNameDateStrip(photoOutCtx, 150, 200);
+
+        clearTimeout(photoEncodeTimer);
+        photoEncodeTimer = setTimeout(async () => {
+          const { blob } = await compressUnder30KB(photoOutCanvas);
+          if (!blob) return;
+          if (photoBlobUrl) URL.revokeObjectURL(photoBlobUrl);
+          photoBlobUrl = URL.createObjectURL(blob);
+          photoOutImg.src = photoBlobUrl;
+          photoOutImg.classList.remove("hidden");
+          photoOutPlaceholder.classList.add("hidden");
+          const kb = (blob.size / 1024).toFixed(1);
+          photoSpecs.textContent = `✓ 150×200 px • ${kb} KB • JPG`;
+          photoSpecs.classList.remove("hidden");
+          photoDownloadBtn.href = photoBlobUrl;
+          photoDownloadBtn.setAttribute("aria-disabled", "false");
+          photoDownloadBtn.classList.remove("opacity-45", "pointer-events-none");
+        }, 70);
+      }
+
+      const photoCtrl = createCropController(photoCropFrame, photoZoom, photoZoomVal, renderPhotoCanvases);
+
+      photoFileInput.addEventListener("change", async () => {
+        const file = photoFileInput.files && photoFileInput.files[0];
+        if (!file) return;
+        photoError.classList.add("hidden");
+        try {
+          const img = await readImageFile(file);
+          photoCtrl.state.img = img;
+          photoDropZone.classList.add("hidden");
+          photoEditorWrap.classList.remove("hidden");
+          photoChangeBtn.classList.remove("hidden");
+          photoCtrl.reset();
+        } catch (err) {
+          photoError.textContent = err.message;
+          photoError.classList.remove("hidden");
+        }
+      });
+
+      photoChangeBtn.addEventListener("click", () => photoFileInput.click());
+      photoResetBtn.addEventListener("click", () => photoCtrl.reset());
+      candidateNameInput.addEventListener("input", () => {
+        const pos = candidateNameInput.selectionStart;
+        candidateNameInput.value = candidateNameInput.value.toUpperCase();
+        try { candidateNameInput.setSelectionRange(pos, pos); } catch (e) {}
+        renderPhotoCanvases();
+      });
+      photoDateInput.addEventListener("input", renderPhotoCanvases);
+      photoStripToggle.addEventListener("change", () => {
+        photoStripFields.classList.toggle("hidden", !photoStripToggle.checked);
+        renderPhotoCanvases();
+      });
+
+      // ===== 2. SIGNATURE (150 x 100 px) =====
+      const signFileInput = document.getElementById("signFileInput");
+      const signDropZone = document.getElementById("signDropZone");
+      const signEditorWrap = document.getElementById("signEditorWrap");
+      const signChangeBtn = document.getElementById("signChangeBtn");
+      const signCropFrame = document.getElementById("signCropFrame");
+      const signCropCanvas = document.getElementById("signCropCanvas");
+      const signZoom = document.getElementById("signZoom");
+      const signZoomVal = document.getElementById("signZoomVal");
+      const signResetBtn = document.getElementById("signResetBtn");
+      const signBoost = document.getElementById("signBoost");
+      const signBoostVal = document.getElementById("signBoostVal");
+      const signOutImg = document.getElementById("signOutImg");
+      const signOutPlaceholder = document.getElementById("signOutPlaceholder");
+      const signSpecs = document.getElementById("signSpecs");
+      const signDownloadBtn = document.getElementById("signDownloadBtn");
+      const signError = document.getElementById("signError");
+
+      const signOutCanvas = document.createElement("canvas");
+      signOutCanvas.width = 150;
+      signOutCanvas.height = 100;
+      const signOutCtx = signOutCanvas.getContext("2d");
+      const signCropCtx = signCropCanvas.getContext("2d");
+      let signBlobUrl = null;
+      let signEncodeTimer = null;
+
+      function applySignatureCleanBoost(ctx, w, h, boostPct) {
+        if (boostPct <= 0) return;
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        const strength = boostPct / 100;
+        // White point drops as boost increases, pushing grayish paper to pure #FFFFFF
+        const whitePoint = 248 - strength * 85;
+        // Black point rises slightly so faint pen strokes become crisp & dark
+        const blackPoint = 10 + strength * 78;
+        const span = Math.max(12, whitePoint - blackPoint);
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (lum >= whitePoint) {
+            d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
+          } else {
+            const norm = Math.max(0, Math.min(1, (lum - blackPoint) / span));
+            const targetLum = Math.pow(norm, 1 + strength * 0.65) * 255;
+            const scale = lum > 1 ? targetLum / lum : 0;
+            d[i] = Math.min(255, Math.round(r * scale));
+            d[i + 1] = Math.min(255, Math.round(g * scale));
+            d[i + 2] = Math.min(255, Math.round(b * scale));
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function renderSignCanvases() {
+        if (!signCtrl.state.img) return;
+        const boostPct = Number(signBoost.value) || 0;
+        signBoostVal.textContent = boostPct + "%";
+
+        const rect = signCropFrame.getBoundingClientRect();
+        const refW = rect.width > 10 ? rect.width : 330;
+        const refH = rect.height > 10 ? rect.height : 220;
+
+        signCropCtx.fillStyle = "#ffffff";
+        signCropCtx.fillRect(0, 0, 600, 400);
+        signCtrl.drawImageInBox(signCropCtx, 0, 0, 600, 400, refW, refH);
+        applySignatureCleanBoost(signCropCtx, 600, 400, boostPct);
+
+        signOutCtx.fillStyle = "#ffffff";
+        signOutCtx.fillRect(0, 0, 150, 100);
+        signCtrl.drawImageInBox(signOutCtx, 0, 0, 150, 100, refW, refH);
+        applySignatureCleanBoost(signOutCtx, 150, 100, boostPct);
+
+        clearTimeout(signEncodeTimer);
+        signEncodeTimer = setTimeout(async () => {
+          const { blob } = await compressUnder30KB(signOutCanvas);
+          if (!blob) return;
+          if (signBlobUrl) URL.revokeObjectURL(signBlobUrl);
+          signBlobUrl = URL.createObjectURL(blob);
+          signOutImg.src = signBlobUrl;
+          signOutImg.classList.remove("hidden");
+          signOutPlaceholder.classList.add("hidden");
+          const kb = (blob.size / 1024).toFixed(1);
+          signSpecs.textContent = `✓ 150×100 px • ${kb} KB • JPG`;
+          signSpecs.classList.remove("hidden");
+          signDownloadBtn.href = signBlobUrl;
+          signDownloadBtn.setAttribute("aria-disabled", "false");
+          signDownloadBtn.classList.remove("opacity-45", "pointer-events-none");
+        }, 70);
+      }
+
+      const signCtrl = createCropController(signCropFrame, signZoom, signZoomVal, renderSignCanvases);
+
+      signFileInput.addEventListener("change", async () => {
+        const file = signFileInput.files && signFileInput.files[0];
+        if (!file) return;
+        signError.classList.add("hidden");
+        try {
+          const img = await readImageFile(file);
+          signCtrl.state.img = img;
+          signDropZone.classList.add("hidden");
+          signEditorWrap.classList.remove("hidden");
+          signChangeBtn.classList.remove("hidden");
+          signCtrl.reset();
+        } catch (err) {
+          signError.textContent = err.message;
+          signError.classList.remove("hidden");
+        }
+      });
+
+      signChangeBtn.addEventListener("click", () => signFileInput.click());
+      signResetBtn.addEventListener("click", () => signCtrl.reset());
+      signBoost.addEventListener("input", renderSignCanvases);
+
+      // Drag & drop support on upload zones
+      [
+        [photoDropZone, photoFileInput],
+        [signDropZone, signFileInput]
+      ].forEach(([zone, input]) => {
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zone.classList.add("border-[#f5c518]");
+        });
+        zone.addEventListener("dragleave", () => {
+          zone.classList.remove("border-[#f5c518]");
+        });
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("border-[#f5c518]");
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length) {
+            input.files = files;
+            input.dispatchEvent(new Event("change"));
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
