@@ -228,7 +228,7 @@
               <div id="photoCropFrame" class="crop-stage relative w-[240px] h-[320px] rounded-xl overflow-hidden border-2 border-[#f5c518] checker-bg shadow-2xl" aria-label="Drag to reposition passport photo">
                 <canvas id="photoCropCanvas" width="480" height="640" class="w-full h-full block"></canvas>
                 <!-- Subtle face guide overlay (not included in output) -->
-                <div id="photoGuide" class="pointer-events-none absolute inset-x-0 top-0" style="height: 81%;">
+                <div id="photoGuide" class="pointer-events-none absolute inset-x-0 top-0" style="height: 83%;">
                   <div class="w-full h-full relative">
                     <div class="absolute inset-0 border border-dashed border-white/25" style="margin: 10% 18% 18% 18%; border-radius: 50%;"></div>
                     <div class="absolute inset-x-0 top-1/2 border-t border-white/15"></div>
@@ -288,6 +288,9 @@
               </div>
 
               <div id="photoSpecs" class="hidden mt-4 inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-3.5 py-1.5 rounded-full font-ui tabular-nums"></div>
+              <p class="mt-3 text-[11px] text-white/55 text-center leading-relaxed max-w-xs">
+                കേരള PSC നിയമപ്രകാരം 150×200 px ആയതിനാൽ വലുതാക്കി നോക്കുമ്പോൾ പിക്സൽ തോന്നാം — ഹാൾ ടിക്കറ്റിൽ സാധാരണ സൈസിൽ ഇത് കൃത്യമായി കാണും.
+              </p>
             </div>
 
             <a id="photoDownloadBtn" href="#" download="psc-photo-150x200.jpg" aria-disabled="true" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-[#f5c518] hover:bg-[#e2b40e] text-[#0a0c0e] font-bold text-sm px-5 py-3.5 rounded-full shadow-lg shadow-[#f5c518]/20 transition-colors opacity-45 pointer-events-none">
@@ -518,14 +521,14 @@
       }
 
       async function compressUnder30KB(canvas) {
-        // Start high for sharpest possible output; step down only if above MAX_BYTES
-        let best = await canvasToBlob(canvas, 0.94);
+        // Start at 0.98 for peak sharpness; only step down if strictly above MAX_BYTES (29.5 KB)
+        let best = await canvasToBlob(canvas, 0.98);
         if (best && best.size <= MAX_BYTES) {
-          return { blob: best, quality: 0.94 };
+          return { blob: best, quality: 0.98 };
         }
-        // Binary search between 0.12 and 0.92 for best quality strictly <= MAX_BYTES
-        let lo = 0.12, hi = 0.92, bestQ = 0.12;
-        for (let i = 0; i < 10; i++) {
+        // Binary search between 0.12 and 0.98 (12 steps) to land as close as possible to 26–29.5 KB
+        let lo = 0.12, hi = 0.98, bestQ = 0.12;
+        for (let i = 0; i < 12; i++) {
           const mid = (lo + hi) / 2;
           const b = await canvasToBlob(canvas, mid);
           if (b && b.size <= MAX_BYTES) {
@@ -547,6 +550,39 @@
           }
         }
         return { blob: best, quality: bestQ };
+      }
+
+      // Gentle 3x3 luminance-preserving sharpen mask (restores eye/edge crispness after downscaling)
+      function applySubtleSharpen(ctx, w, h, amount) {
+        if (amount <= 0 || w < 3 || h < 3) return;
+        const srcData = ctx.getImageData(0, 0, w, h);
+        const s = srcData.data;
+        const outData = ctx.createImageData(w, h);
+        const o = outData.data;
+        const center = 1 + 4 * amount;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+              o[idx] = s[idx];
+              o[idx + 1] = s[idx + 1];
+              o[idx + 2] = s[idx + 2];
+              o[idx + 3] = s[idx + 3];
+              continue;
+            }
+            const up = idx - w * 4;
+            const dn = idx + w * 4;
+            const lf = idx - 4;
+            const rt = idx + 4;
+            for (let c = 0; c < 3; c++) {
+              const v = s[idx + c] * center - (s[up + c] + s[dn + c] + s[lf + c] + s[rt + c]) * amount;
+              o[idx + c] = v < 0 ? 0 : (v > 255 ? 255 : Math.round(v));
+            }
+            o[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(outData, 0, 0);
       }
 
       function formatDDMMYYYY(isoDate) {
@@ -571,7 +607,10 @@
           }
           const url = URL.createObjectURL(file);
           const img = new Image();
-          img.onload = () => {
+          img.onload = async () => {
+            try {
+              if (typeof img.decode === "function") await img.decode();
+            } catch (e) {}
             URL.revokeObjectURL(url);
             resolve(img);
           };
@@ -612,14 +651,47 @@
         function drawImageInBox(ctx, targetX, targetY, targetW, targetH, refW, refH) {
           if (!state.img) return;
           clamp(refW, refH);
-          const ratioX = targetW / refW;
-          const ratioY = targetH / refH;
+
+          // Exact source rectangle in the original image corresponding to the crop box
           const base = getBaseScale(state.img, refW, refH) * state.zoom;
-          const drawW = state.img.naturalWidth * base * ratioX;
-          const drawH = state.img.naturalHeight * base * ratioY;
-          const cx = targetX + targetW / 2 + state.offsetX * ratioX;
-          const cy = targetY + targetH / 2 + state.offsetY * ratioY;
-          ctx.drawImage(state.img, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+          const sw = Math.min(state.img.naturalWidth, refW / base);
+          const sh = Math.min(state.img.naturalHeight, refH / base);
+          const cxSrc = state.img.naturalWidth / 2 - state.offsetX / base;
+          const cySrc = state.img.naturalHeight / 2 - state.offsetY / base;
+          const sx = Math.max(0, Math.min(state.img.naturalWidth - sw, cxSrc - sw / 2));
+          const sy = Math.max(0, Math.min(state.img.naturalHeight - sh, cySrc - sh / 2));
+
+          // First crop cleanly into a high-res working canvas if progressive halving helps
+          let src = state.img;
+          let curX = sx, curY = sy, curW = sw, curH = sh;
+
+          // Progressive halving steps (e.g. source -> 600px -> 300px -> 150px)
+          const steps = [];
+          let stepW = targetW;
+          while (stepW * 2 < curW) {
+            stepW *= 2;
+            if (stepW > 1200) break;
+            steps.unshift(stepW);
+          }
+
+          for (const w of steps) {
+            const h = Math.max(1, Math.round((w * targetH) / targetW));
+            const tmp = document.createElement("canvas");
+            tmp.width = w;
+            tmp.height = h;
+            const tctx = tmp.getContext("2d");
+            tctx.fillStyle = "#ffffff";
+            tctx.fillRect(0, 0, w, h);
+            tctx.imageSmoothingEnabled = true;
+            tctx.imageSmoothingQuality = "high";
+            tctx.drawImage(src, curX, curY, curW, curH, 0, 0, w, h);
+            src = tmp;
+            curX = 0; curY = 0; curW = w; curH = h;
+          }
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(src, curX, curY, curW, curH, targetX, targetY, targetW, targetH);
         }
 
         function setZoom(val) {
@@ -725,50 +797,51 @@
       let photoEncodeTimer = null;
 
       function drawNameDateStrip(ctx, w, h) {
-        const stripH = Math.round(h * (38 / 200));
+        const stripH = Math.round(h * (34 / 200));
         const topY = h - stripH;
 
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, topY, w, stripH);
 
-        // Subtle crisp divider line between photo and white strip
-        ctx.fillStyle = "#e5e7eb";
+        // Crisp 1px divider line between photo and white strip
+        ctx.fillStyle = "#d1d5db";
         ctx.fillRect(0, topY, w, Math.max(1, Math.round(h / 200)));
 
         const name = (candidateNameInput.value || "").toUpperCase().trim() || "YOUR NAME";
         const dateStr = formatDDMMYYYY(photoDateInput.value);
 
-        const maxTextW = w - Math.round(w * 0.08);
-        let nameSize = Math.round(h * (13 / 200));
-        const minNameSize = Math.round(h * (7.5 / 200));
+        const maxTextW = w - Math.round(w * 0.06);
+        let nameSize = Math.round(h * (12 / 200));
+        const minNameSize = Math.round(h * (7 / 200));
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#000000";
 
         while (nameSize > minNameSize) {
-          ctx.font = `700 ${nameSize}px Inter, Arial, sans-serif`;
+          ctx.font = `700 ${nameSize}px Arial, "Helvetica Neue", Inter, sans-serif`;
           if (ctx.measureText(name).width <= maxTextW) break;
           nameSize -= 0.5;
         }
-        ctx.font = `700 ${nameSize}px Inter, Arial, sans-serif`;
+        ctx.font = `700 ${nameSize}px Arial, "Helvetica Neue", Inter, sans-serif`;
 
+        const centerX = Math.round(w / 2);
         if (dateStr) {
-          ctx.fillText(name, w / 2, topY + stripH * 0.36);
-          const dateSize = Math.round(h * (11.5 / 200));
-          ctx.font = `700 ${dateSize}px Inter, Arial, sans-serif`;
-          ctx.fillText(dateStr, w / 2, topY + stripH * 0.74);
+          ctx.fillText(name, centerX, Math.round(topY + stripH * 0.34));
+          const dateSize = Math.round(h * (10.5 / 200));
+          ctx.font = `700 ${dateSize}px Arial, "Helvetica Neue", Inter, sans-serif`;
+          ctx.fillText(dateStr, centerX, Math.round(topY + stripH * 0.74));
         } else {
-          ctx.fillText(name, w / 2, topY + stripH * 0.52);
+          ctx.fillText(name, centerX, Math.round(topY + stripH * 0.53));
         }
       }
 
       function renderPhotoCanvases() {
         if (!photoCtrl.state.img) return;
         const showStrip = photoStripToggle.checked;
-        const previewStripH = showStrip ? Math.round(640 * (38 / 200)) : 0;
+        const previewStripH = showStrip ? Math.round(640 * (34 / 200)) : 0;
         const previewPhotoH = 640 - previewStripH;
 
-        photoGuide.style.height = showStrip ? "81%" : "100%";
+        photoGuide.style.height = showStrip ? "83%" : "100%";
 
         // Render interactive crop preview (scaled to 240x320 CSS container)
         photoCropCtx.fillStyle = "#ffffff";
@@ -781,8 +854,8 @@
         photoCropCtx.restore();
         if (showStrip) drawNameDateStrip(photoCropCtx, 480, 640);
 
-        // Render exact 150x200 output canvas
-        const outStripH = showStrip ? 38 : 0;
+        // Render exact 150x200 output canvas with progressive downscale + subtle sharpening
+        const outStripH = showStrip ? 34 : 0;
         const outPhotoH = 200 - outStripH;
         photoOutCtx.fillStyle = "#ffffff";
         photoOutCtx.fillRect(0, 0, 150, 200);
@@ -792,6 +865,7 @@
         photoOutCtx.clip();
         photoCtrl.drawImageInBox(photoOutCtx, 0, 0, 150, outPhotoH, 240, previewPhotoH / 2);
         photoOutCtx.restore();
+        applySubtleSharpen(photoOutCtx, 150, outPhotoH, 0.28);
         if (showStrip) drawNameDateStrip(photoOutCtx, 150, 200);
 
         clearTimeout(photoEncodeTimer);
@@ -917,6 +991,7 @@
         signOutCtx.fillRect(0, 0, 150, 100);
         signCtrl.drawImageInBox(signOutCtx, 0, 0, 150, 100, refW, refH);
         applySignatureCleanBoost(signOutCtx, 150, 100, boostPct);
+        applySubtleSharpen(signOutCtx, 150, 100, 0.35);
 
         clearTimeout(signEncodeTimer);
         signEncodeTimer = setTimeout(async () => {
